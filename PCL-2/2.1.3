@@ -1,24 +1,31 @@
+// Type Content here...
 #include <stdio.h>
-
-int main() {
-	int x, y, num;
-	
-	// Input the values of x, y, and num
-	printf("lower bound(x): ");
-	scanf("%d",&x);
-	
-	printf("upper bound(y): ");
-	scanf("%d",&y);
-	printf("number to check: ");
-	scanf("%d",&num);
-	
-	// Check if num is between x and y
-	if(num >= x && y >= num){
-		printf("%d is in between %d and %d",num,x,y);
+#include <math.h>
+int main(){
+	float a,b,c;
+	float dis,root1,root2; 
+	printf("Enter coefficients a, b and c: ");
+	scanf("%f %f %f",&a,&b,&c);
+	dis = pow(b,2) - (4*a*c);
+	//root1 =(-b + sqrt(dis))/(2*a);
+	//root2 =(-b - sqrt(dis))/(2*a);
+	if ( dis> 0){
+		root1 =(-b + sqrt(dis))/(2*a);
+		root2 =(-b - sqrt(dis))/(2*a);
+		printf("root1 = %.2f and root2 = %.2f",root1,root2);
+	}
+	else if (dis == 0){
+		root1 = -b / (2*a);
+		printf("root1 = root2 = %.2f",root1);
 	}
 	else{
-		printf("%d is not in between %d and %d",num,x,y);
+		root1 = -b/ (2*a);
+		root2 = sqrt(-dis)/(2*a);
+		printf("root1 = %.2f+%.2fi and root2 = %.2f-%.2fi",root1,root2,root1,root2);
 	}
-	
+//printf ("%f",dis);
 	return 0;
 }
+
+
+
